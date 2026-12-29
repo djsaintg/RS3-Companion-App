@@ -7,12 +7,13 @@ import XPCalculator from './components/XPCalculator';
 import SearchBar from './components/SearchBar';
 import MoneyMakingGuide from './components/MoneyMakingGuide';
 import QuestGuide from './components/QuestGuide';
+import WorldMap from './components/WorldMap';
 import { fetchAllPrices, getCacheAge, getCacheTimestamp } from './services/priceService';
 import type { PriceCache } from './services/priceService';
 import { getActiveProfile, getAllProfiles, saveProfile, deleteProfile, setActiveProfileName, buildProfile, getDefaultLevels, ALL_SKILLS } from './services/playerService';
 import type { PlayerProfile } from './services/playerService';
 
-type MainSection = 'skills' | 'money' | 'quests';
+type MainSection = 'skills' | 'money' | 'quests' | 'map';
 type SkillTab = 'free' | 'members';
 type CategoryFilter = 'All' | SkillCategory;
 
@@ -21,6 +22,7 @@ const categoryIcons: Record<string, string> = { All: '🌟', Combat: '⚔️', G
 
 function App() {
   const [section, setSection] = useState<MainSection>('skills');
+  const [mapVisited, setMapVisited] = useState(false);
   const [mainTab, setMainTab] = useState<SkillTab>('free');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('All');
@@ -115,7 +117,7 @@ function App() {
     return categories.filter(c => c === 'All' || cats.has(c as SkillCategory));
   }, [mainTab]);
 
-  const handleSectionChange = (s: MainSection) => { setSection(s); setSelectedSkill(null); setSearchQuery(''); setCategoryFilter('All'); };
+  const handleSectionChange = (s: MainSection) => { setSection(s); if (s === 'map') setMapVisited(true); setSelectedSkill(null); setSearchQuery(''); setCategoryFilter('All'); };
 
   return (
     <div className="min-h-screen bg-aurora-deep text-gray-200">
@@ -175,7 +177,7 @@ function App() {
               </div>
             </div>
             <nav className="flex gap-1 -mb-3">
-              {([{ id: 'skills' as MainSection, label: 'Skills', icon: '⚡' }, { id: 'money' as MainSection, label: 'Money Making', icon: '💰' }, { id: 'quests' as MainSection, label: 'Quests', icon: '📜' }]).map(item => (
+              {([{ id: 'skills' as MainSection, label: 'Skills', icon: '⚡' }, { id: 'money' as MainSection, label: 'Money Making', icon: '💰' }, { id: 'quests' as MainSection, label: 'Quests', icon: '📜' }, { id: 'map' as MainSection, label: 'World Map', icon: '🗺️' }]).map(item => (
                 <button key={item.id} onClick={() => handleSectionChange(item.id)} className={`px-4 py-2.5 text-sm font-medium rounded-t-lg transition-all cursor-pointer border-b-2 ${section === item.id ? 'bg-aurora-card text-cyan-400 border-cyan-500' : 'text-gray-500 border-transparent hover:text-gray-300 hover:bg-aurora-card/50'}`}>
                   <span className="flex items-center gap-1.5"><span>{item.icon}</span><span>{item.label}</span></span>
                 </button>
@@ -250,7 +252,8 @@ function App() {
       <main className="relative max-w-7xl mx-auto px-4 py-6">
         {showCalculator && <div className="mb-6 animate-fadeIn"><XPCalculator /></div>}
         {section === 'money' && <MoneyMakingGuide prices={prices} profile={profile} />}
-        {section === 'quests' && <QuestGuide />}
+        {section === 'quests' && <QuestGuide character={profile?.name} />}
+        {mapVisited && <WorldMap hidden={section !== 'map'} />}
         {section === 'skills' && (
           <>
             {selectedSkill ? <SkillDetail skill={selectedSkill} onBack={() => setSelectedSkill(null)} /> : (
@@ -292,7 +295,7 @@ function App() {
         )}
         <footer className="mt-8 text-center text-xs text-gray-600 pb-6 border-t border-aurora-border pt-4">
           <p>Created by <a href="https://github.com/djsaintg" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300">djsaintg</a> • Built by <a href="https://www.anthropic.com/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">Claude (Anthropic)</a></p>
-          <p className="mt-1">Data from <a href="https://runescape.wiki/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">runescape.wiki</a> • Prices via <a href="https://api.weirdgloop.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">WeirdGloop API</a> • Map by <a href="https://mejrs.github.io/rs3/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">mejrs</a></p>
+          <p className="mt-1">Data from <a href="https://runescape.wiki/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">runescape.wiki</a> • Prices via <a href="https://api.weirdgloop.org/" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">WeirdGloop API</a> • Map by <a href="https://mejrs.github.io/rs3" target="_blank" rel="noopener noreferrer" className="text-cyan-600 hover:text-cyan-400">mejrs</a></p>
           <p className="mt-1">RuneScape ® is a trademark of Jagex Ltd. This is an unofficial fan-made guide.</p>
         </footer>
       </main>

@@ -196,7 +196,7 @@ Add service worker and manifest.json so the app can be installed on mobile devic
 **Estimated Effort:** Small
 
 #### Feature Details
-- Import from RuneMetrics API (if CORS is resolved)
+- ~~Import from RuneMetrics API~~ (RuneMetrics is gone as of Dec 2026; quests now come from the RS Wiki Bucket API)
 - Automatic skill level detection
 - Profile sharing via URL (base64 encoded)
 - Profile comparison tool

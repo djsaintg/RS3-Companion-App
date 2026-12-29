@@ -1,3 +1,4 @@
+import { WORLD_MAP_URL } from './WorldMap';
 import { useState } from 'react';
 import type { Skill, TrainingMethod } from '../data/skills';
 
@@ -62,7 +63,7 @@ export default function SkillDetail({ skill, onBack }: SkillDetailProps) {
       {showMap && (
         <div className="mb-6 rounded-xl overflow-hidden border border-aurora-border animate-fadeIn">
           <iframe
-            src="https://mejrs.github.io/rs3/"
+            src={WORLD_MAP_URL}
             title="RS3 World Map"
             className="w-full h-[400px] md:h-[500px] bg-aurora-deep"
             sandbox="allow-scripts allow-same-origin"

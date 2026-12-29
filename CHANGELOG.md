@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Added
+- **🗺️ World Map tab** beside Skills, Money Making and Quests: a full-size map that keeps its place when you switch tabs.
+- **Linux desktop app** (`linux/`): the guide in its own window (GTK 4 + WebKit) with an app-menu entry and icon (`./linux/install.sh`).
+- **Checkboxes** on every "items required" entry and walkthrough step in the Wiki guides; ticks are saved per quest, with a ticked counter and **Clear ticks**.
+- **Quest completion**: ticking every walkthrough step marks the quest ✔ Completed (un-ticking a step undoes it); **Mark complete** button for quests done before; completed badge, `x/345 completed` counter and **Hide completed** in the list. Ticks and completion are saved per character.
+- `npm run update-quests` regenerates the bundled quest list from the RuneScape Wiki.
+
+### Fixed
+- **Quest list refresh**: RuneMetrics (`apps.runescape.com`) no longer exists, so refresh always failed and only the 33 detailed guides showed. The catalogue now comes from the RuneScape Wiki's Bucket API (345 entries) and a full copy ships with the app, so it works offline.
+- **Wiki quick guides** showed a blank white box: the wiki forbids being shown in an iframe (`X-Frame-Options: SAMEORIGIN`). Guides are now fetched through the wiki's API and shown in the app (falls back to the main quest page when there's no quick guide), and guides you've opened are saved for offline use.
+- World map link: the map moved from `mejrs.github.io/rs3/` to `mejrs.github.io/rs3`, which made the embedded map show 404.
+
+---
+
 ## [1.1.1] — 2026-07-25
 
 ### Added

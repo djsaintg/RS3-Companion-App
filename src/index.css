@@ -122,3 +122,27 @@ input[type="number"]::-webkit-outer-spin-button {
   background: rgba(139, 92, 246, 0.3);
   color: #e2e8f0;
 }
+
+/* Wiki guides rendered inline (WikiGuide.tsx) */
+.wiki-guide { font-size: 0.875rem; line-height: 1.6; }
+.wiki-guide h2 { font-size: 1.25rem; font-weight: 700; margin: 1.25rem 0 0.5rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 0.25rem; }
+.wiki-guide h3 { font-size: 1.05rem; font-weight: 700; margin: 1rem 0 0.4rem; }
+.wiki-guide h4 { font-weight: 600; margin: 0.75rem 0 0.3rem; }
+.wiki-guide p { margin: 0.5rem 0; }
+.wiki-guide ul { list-style: disc; padding-left: 1.5rem; margin: 0.4rem 0; }
+.wiki-guide ol { list-style: decimal; padding-left: 1.5rem; margin: 0.4rem 0; }
+.wiki-guide li { margin: 0.15rem 0; }
+.wiki-guide a { color: #0645ad; }
+.wiki-guide a:hover { text-decoration: underline; }
+.wiki-guide table { border-collapse: collapse; margin: 0.75rem 0; max-width: 100%; }
+.wiki-guide th, .wiki-guide td { border: 1px solid #d1d5db; padding: 0.3rem 0.5rem; vertical-align: top; text-align: left; }
+.wiki-guide th { background: #f3f4f6; font-weight: 600; }
+.wiki-guide img { display: inline-block; max-width: 100%; height: auto; vertical-align: middle; }
+.wiki-guide .floornumber-us, .wiki-guide .noexcerpt, .wiki-guide .mw-collapsible-toggle, .wiki-guide .toc { display: none; }
+.wiki-guide .thumb, .wiki-guide .floatright, .wiki-guide .infobox { float: right; margin: 0 0 0.75rem 1rem; }
+.wiki-guide::after { content: ""; display: block; clear: both; }
+.wiki-guide .checklist ul { list-style: none; padding-left: 0.25rem; }
+.wiki-guide .checklist ul ul { padding-left: 1.6rem; }
+.wiki-guide .guide-check { width: 1rem; height: 1rem; margin: 0 0.5rem 0 0; vertical-align: -0.15rem; accent-color: #10b981; cursor: pointer; }
+.wiki-guide li.done { color: #9ca3af; text-decoration: line-through; }
+.wiki-guide li.done a { color: #93a3c4; }

@@ -20,7 +20,7 @@ An **offline-first**, single-page reference guide for [RuneScape 3](https://www.
 | Skills Guide | Money Making | Quest Catalogue |
 |:---:|:---:|:---:|
 | ![Skills](public/screenshots/hero-skills.png) | ![Money Making](public/screenshots/money-making.png) | ![Quests](public/screenshots/quest-guide.png) |
-| 29 skills with inline locations & embedded world map | Live GE prices, profit sorting, player skill filtering | 332 quests & miniquests with embedded Wiki guides |
+| 29 skills with inline locations & embedded world map | Live GE prices, profit sorting, player skill filtering | 345 quests & miniquests with embedded Wiki guides |
 
 ---
 
@@ -33,7 +33,7 @@ An **offline-first**, single-page reference guide for [RuneScape 3](https://www.
 - Clear **F2P vs Members** separation with tabbed navigation
 - Category filters: Combat, Gathering, Artisan, Support, Elite
 - Each method includes: XP/hour, AFK level, cost, and **detailed inline location directions** (how to get there, nearby banks, landmarks)
-- **Embedded RS3 World Map** (iframe) — toggle it open without leaving the page
+- **Embedded RS3 World Map** (iframe) — toggle it open without leaving the page, or use the full-size **🗺️ World Map** tab
 - XP milestone reference table & XP Calculator
 
 ### 💰 Money Making Guide (27+ Methods)
@@ -50,12 +50,13 @@ An **offline-first**, single-page reference guide for [RuneScape 3](https://www.
 - Switch between characters instantly
 - All data persisted in `localStorage`
 
-### 📜 Quest Guide (332 Entries)
-- Complete RuneMetrics catalogue: **276 quests + 56 miniquests**
+### 📜 Quest Guide (345 Entries)
+- Complete catalogue from the RuneScape Wiki: **289 quests + 56 miniquests** (66 F2P, 279 members)
 - F2P and Members separation with quest/miniquest and difficulty filters
 - Bundled offline walkthroughs for the core quest set
-- Verified RuneScape Wiki quick guides embedded inline for the complete catalogue
-- Catalogue metadata cached locally after the first successful refresh
+- Verified RuneScape Wiki quick guides embedded inline for the complete catalogue (fetched through the Wiki API; guides you open are saved for offline use)
+- The full list is **built into the app** (works offline from the first launch); **Refresh quest list** pulls newer quests from the Wiki
+- Maintainers: `npm run update-quests` regenerates the bundled list (`src/data/questCatalog.ts`)
 - No separate browser tabs required
 - F2P and Members quests with full walkthroughs
 - Skill requirements, Quest Point rewards, difficulty ratings
@@ -110,6 +111,15 @@ xdg-open dist/index.html
 open dist/index.html
 ```
 
+### 🐧 Linux desktop app
+Run the guide in its own window from your app menu (needs Python 3 with GTK 4 + WebKitGTK 6, `python3-gobject` and `webkitgtk6.0` on Fedora):
+
+```bash
+./linux/install.sh
+```
+
+It opens `dist/index.html` (or the live demo if you haven't built yet). Links that open in a new tab go to your browser. Run it again if you move the folder.
+
 ---
 
 ## 🏗️ Project Structure
@@ -134,7 +144,8 @@ rs3-guide/
 │   └── services/
 │       ├── playerService.ts       # Multi-profile management (localStorage)
 │       └── priceService.ts        # GE price fetching + caching
-├── launch_rs3skills.sh            # One-click Linux/macOS launcher
+├── launch_rs3skills.sh            # One-click Linux/macOS launcher (terminal)
+├── linux/                         # Desktop app: rs3-guide.py, icon, install.sh
 ├── index.html                     # HTML shell
 ├── vite.config.ts                 # Vite + React + Tailwind + SingleFile config
 ├── package.json
@@ -197,7 +208,7 @@ This project is an **unofficial fan-made guide** and is not affiliated with, end
 
 ### APIs & Tools
 - **[WeirdGloop Exchange API](https://api.weirdgloop.org/)** — Grand Exchange price data, provided by Weird Gloop Ltd (the team behind the RuneScape Wiki). See [API usage documentation](https://runescape.wiki/w/RuneScape:Grand_Exchange_Market_Watch/Usage_and_APIs).
-- **[RS3 Interactive Map](https://mejrs.github.io/rs3/)** — Embedded world map by **mejrs**, built from RuneScape game cache data.
+- **[RS3 Interactive Map](https://mejrs.github.io/rs3)** — Embedded world map by **mejrs**, built from RuneScape game cache data.
 - **[RuneStats.info](https://runestats.info/)** — Referenced as a player lookup tool for verifying skill levels.
 
 ### Trademarks & Intellectual Property
